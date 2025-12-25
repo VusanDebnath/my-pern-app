@@ -1,11 +1,11 @@
 const { Pool } = require("pg");
+require("dotenv").config(); // এটি পাসওয়ার্ড খুঁজে নিতে সাহায্য করবে
 
-// আপনার PostgreSQL-এর তথ্য এখানে দিন
 const pool = new Pool({
-  user: "postgres", // ডিফল্ট ইউজার সাধারণত postgres হয়
+  user: process.env.DB_USER, // .env থেকে ইউজারনেম নিচ্ছে
   host: "localhost",
-  database: "school_db", // যে ডেটাবেসটি আপনি আগে তৈরি করেছেন
-  password: "78945", // ইনস্টল করার সময় যে পাসওয়ার্ড দিয়েছিলেন
+  database: "school_db",
+  password: process.env.DB_PASSWORD, // .env থেকে পাসওয়ার্ড নিচ্ছে
   port: 5432,
 });
 

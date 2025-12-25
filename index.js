@@ -1,6 +1,9 @@
 const express = require("express");
 const pool = require("./db"); // আমাদের তৈরি করা db.js ফাইলটি ইমপোর্ট করলাম
 
+// অনলাইন সার্ভার পোর্ট দিলে সেটি নিবে, নাহলে ৫০০০ নিবে
+const PORT = process.env.PORT || 5000; 
+
 const cors = require('cors'); // বর্তমানে আপনার ব্যাকেন্ড চলছে ৫০০০ পোর্টে, আর রিঅ্যাক্ট সাধারণত চলে ৫১৭৩ বা ৩০০০ পোর্টে। নিরাপত্তার কারণে ব্রাউজার এক পোর্ট থেকে অন্য পোর্টে ডেটা নিতে বাধা দেয় (যাকে CORS error বলে)। এটি সমাধান করতে আমরা cors মডিউলটি ব্যবহার করব।
 
 const app = express();
@@ -57,6 +60,6 @@ app.delete('/students/:id', async (req, res) => {
 
 
 // সার্ভার চালু করার জন্য
-app.listen(5000, () => {
-  console.log("Server is running on port 5000");
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });
